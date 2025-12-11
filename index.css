@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 200 30% 98%;
+    --foreground: 210 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+
+    --primary: 210 100% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 60% 94%;
+    --secondary-foreground: 210 100% 30%;
+
+    --muted: 200 30% 92%;
+    --muted-foreground: 210 20% 45%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 210 100% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 30% 85%;
+    --input: 210 30% 85%;
+    --ring: 210 100% 40%;
+
+    --radius: 0.75rem;
+
+    /* Custom Blue Wave tokens */
+    --ocean-deep: 210 100% 25%;
+    --ocean-mid: 210 100% 40%;
+    --ocean-light: 195 100% 60%;
+    --ocean-surface: 195 90% 85%;
+    --wave-gradient: linear-gradient(135deg, hsl(210 100% 25%) 0%, hsl(195 100% 50%) 50%, hsl(195 90% 70%) 100%);
+    --glass-gradient: linear-gradient(135deg, hsla(0, 0%, 100%, 0.8) 0%, hsla(195, 100%, 95%, 0.6) 100%);
+    --text-gradient: linear-gradient(135deg, hsl(210 100% 25%) 0%, hsl(195 100% 40%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 50% 5%;
+    --foreground: 200 30% 95%;
+
+    --card: 210 50% 8%;
+    --card-foreground: 200 30% 95%;
+
+    --popover: 210 50% 8%;
+    --popover-foreground: 200 30% 95%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 210 100% 10%;
+
+    --secondary: 210 40% 15%;
+    --secondary-foreground: 195 100% 70%;
+
+    --muted: 210 40% 15%;
+    --muted-foreground: 200 20% 60%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 210 100% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 40% 20%;
+    --input: 210 40% 20%;
+    --ring: 195 100% 50%;
+
+    --ocean-deep: 210 100% 60%;
+    --ocean-mid: 195 100% 50%;
+    --ocean-light: 195 100% 70%;
+    --ocean-surface: 210 50% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-wave-gradient {
+    background: var(--wave-gradient);
+  }
+
+  .bg-glass {
+    background: var(--glass-gradient);
+    backdrop-filter: blur(12px);
+  }
+
+  .wave-animation {
+    animation: wave 3s ease-in-out infinite;
+  }
+
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsla(195, 100%, 50%, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsla(195, 100%, 50%, 0.6);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: hsla(195, 100%, 60%, 0.3);
+  animation: ripple 1.5s ease-out infinite;
+}
